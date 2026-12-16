@@ -1,0 +1,103 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /restaurantCatalog/{restaurantId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /restaurants/{restaurantId} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.resource.data.keys().hasOnly(['name', 'address', 'petPolicy', 'openingHours', 'phone', 'menu', 'createdBy', 'createdAt'])
+        && request.resource.data.keys().hasAll(['name', 'address', 'petPolicy', 'createdBy', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.address is string
+        && request.resource.data.address.size() > 0
+        && request.resource.data.address.size() <= 200
+        && request.resource.data.petPolicy is string
+        && request.resource.data.petPolicy.size() > 0
+        && request.resource.data.petPolicy.size() <= 500
+        && (!('openingHours' in request.resource.data)
+          || (request.resource.data.openingHours is string
+            && request.resource.data.openingHours.size() > 0
+            && request.resource.data.openingHours.size() <= 300))
+        && (!('phone' in request.resource.data)
+          || (request.resource.data.phone is string
+            && request.resource.data.phone.size() > 0
+            && request.resource.data.phone.size() <= 50))
+        && (!('menu' in request.resource.data)
+          || (request.resource.data.menu is string
+            && request.resource.data.menu.size() > 0
+            && request.resource.data.menu.size() <= 1000))
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+    match /savedPlaces/{placeId} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && placeId.matches('^[A-Za-z0-9_-]{1,256}$')
+        && request.resource.data.keys().hasOnly(['placeId'])
+        && request.resource.data.placeId == placeId;
+      allow update: if request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.resource.data == resource.data;
+      allow delete: if false;
+    }
+    match /restaurantReviews/{restaurantKey}/reviews/{reviewId} {
+      function isGoogleUser() {
+        return request.auth != null
+          && request.auth.token.firebase.sign_in_provider == 'google.com';
+      }
+      function validContent() {
+        return request.resource.data.rating is int
+          && request.resource.data.rating >= 1
+          && request.resource.data.rating <= 5
+          && request.resource.data.comment is string
+          && request.resource.data.comment.size() > 0
+          && request.resource.data.comment.size() <= 500;
+      }
+      allow read: if true;
+      allow create: if isGoogleUser()
+        && restaurantKey.matches('^(static|community|place)_[A-Za-z0-9_-]{1,256}$')
+        && request.resource.data.keys().hasOnly(['authorId', 'authorName', 'rating', 'comment', 'createdAt', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['authorId', 'authorName', 'rating', 'comment', 'createdAt', 'updatedAt'])
+        && request.resource.data.authorId == request.auth.uid
+        && (('name' in request.auth.token && request.auth.token.name is string
+            && request.auth.token.name.size() > 0 && request.auth.token.name.size() <= 100)
+          ? request.resource.data.authorName == request.auth.token.name
+          : request.resource.data.authorName == 'Google ユーザー')
+        && validContent()
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isGoogleUser()
+        && resource.data.authorId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rating', 'comment', 'updatedAt'])
+        && validContent()
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isGoogleUser() && resource.data.authorId == request.auth.uid;
+    }
+    match /users/{userId}/favorites/{favoriteId} {
+      function isOwner() {
+        return request.auth != null
+          && request.auth.uid == userId
+          && request.auth.token.firebase.sign_in_provider == 'google.com';
+      }
+      allow read, delete: if isOwner();
+      allow create: if isOwner()
+        && request.resource.data.keys().hasOnly(['kind', 'restaurantId', 'createdAt'])
+        && request.resource.data.keys().hasAll(['kind', 'restaurantId', 'createdAt'])
+        && request.resource.data.kind in ['static', 'community', 'place']
+        && request.resource.data.restaurantId is string
+        && request.resource.data.restaurantId.matches('^[A-Za-z0-9_-]{1,256}$')
+        && (request.resource.data.kind != 'static' || request.resource.data.restaurantId.matches('^restaurant([1-9]|10)$'))
+        && favoriteId == request.resource.data.kind + '_' + request.resource.data.restaurantId
+        && request.resource.data.createdAt == request.time;
+      allow update: if false;
+    }
+  }
+}
