@@ -6,6 +6,7 @@ import { getThemeTags, matchesThemeFilters } from "./theme-filters.js?v=zh-hant-
 import { translateCuratedRestaurant } from "./curated-text.js?v=zh-hant-1";
 import { initAccountAvatar } from "./account-avatar.js";
 import { initRestaurantCard } from "./restaurant-card-actions.js?v=zh-hant-1";
+import { setupMobileGoogleSignIn } from "./mobile-google-signin.js?v=1";
 
 const signInButton = document.querySelector("#sign-in");
 const authStatus = document.querySelector("#community-auth-status");
@@ -21,6 +22,7 @@ const animal = document.querySelector("#theme-animal");
 const food = document.querySelector("#theme-food");
 const reset = document.querySelector("#theme-reset");
 const updateAvatar = initAccountAvatar(document.querySelector("#home-avatar"), document.querySelector("#home-avatar-fallback"));
+const updateMobileSignIn = setupMobileGoogleSignIn(signInButton, authStatus);
 const filters = { search: "", city: "", district: "", animal: "", food: "" };
 let themeCards = [];
 let loadVersion = 0;
@@ -205,6 +207,7 @@ if (!auth || !db) {
   onAuthStateChanged(auth, (user) => {
     updateAvatar(user);
     signInButton.hidden = Boolean(user);
+    updateMobileSignIn(user);
     form.hidden = !user;
     authStatus.textContent = user ? "已使用 Google 登入。" : "投稿或查看主題餐廳前請先登入。";
     clearCommunityCards();

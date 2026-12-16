@@ -4,6 +4,7 @@ import { auth, db } from "./firebase-client.js?v=zh-hant-1";
 import { favoriteHref, staticRestaurants } from "./favorites.js?v=zh-hant-1";
 import { apiUrl } from "./api-config.js?v=zh-hant-1";
 import { initAccountAvatar } from "./account-avatar.js";
+import { setupMobileGoogleSignIn } from "./mobile-google-signin.js?v=1";
 
 const signInButton = document.querySelector("#profile-sign-in");
 const signOutButton = document.querySelector("#profile-sign-out");
@@ -16,6 +17,7 @@ const list = document.querySelector("#profile-favorites-list");
 let unsubscribe;
 let generation = 0;
 const updateAvatar = initAccountAvatar(avatar, avatarFallback);
+const updateMobileSignIn = setupMobileGoogleSignIn(signInButton, authStatus);
 
 function renderAccount(user) {
   const googleProfile = user?.providerData.find((provider) => provider.providerId === "google.com");
@@ -109,6 +111,7 @@ if (!auth || !db) {
     unsubscribe?.();
     list.replaceChildren();
     signInButton.hidden = Boolean(user);
+    updateMobileSignIn(user);
     signOutButton.hidden = !user;
     renderAccount(user);
     if (!user) {
