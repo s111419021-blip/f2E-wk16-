@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d7bd85">
+  <link rel="icon" type="image/png" href="img/dog%20logo3.png">
+  <title>餐廳資訊｜Pet Moments</title>
+  <link rel="stylesheet" href="css/style.css?v=zh-hant-11">
+  <script type="module" src="js/restaurant-detail.js?v=zh-hant-7"></script>
+  <script type="module" src="js/header-avatar.js?v=zh-hant-1"></script>
+  <script src="js/script.js?v=zh-hant-3" defer></script>
+</head>
+<body class="restaurant-detail-page">
+  <script>
+    if (new URLSearchParams(location.search).get("source") === "community") {
+      document.body.classList.add("community-detail-page");
+    }
+  </script>
+  <main>
+    <section class="hero" id="detail-hero" aria-labelledby="detail-title">
+      <figure id="detail-google-hero" class="detail-google-hero" hidden></figure>
+      <div class="hero-shade"></div>
+      <header class="site-header" data-reveal>
+        <a class="brand-mark" href="index.html" aria-label="Pet Moments 首頁">
+          <img src="img/dog logo3.png" alt="Pet Moments">
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="導覽選單">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+        <nav class="main-nav" id="primary-navigation" aria-label="主選單">
+          <a href="#news">餐廳資訊</a>
+          <a href="#access">交通資訊</a>
+          <a href="#reviews">評論</a>
+          <a class="mobile-profile-link" href="profile.html">個人頁面</a>
+        </nav>
+        <a class="profile-link header-profile-link" href="profile.html" aria-label="個人頁面" title="個人頁面">
+          <svg id="header-avatar-fallback" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 21a8 8 0 0 1 16 0"></path>
+          </svg>
+          <img id="header-avatar" alt="" referrerpolicy="no-referrer" hidden>
+        </a>
+      </header>
+      <div class="hero-content">
+        <img id="detail-hero-logo" class="hero-logo" alt="" data-reveal hidden>
+        <h1 id="detail-title" class="detail-hero-title" data-reveal>餐廳資訊</h1>
+        <p id="detail-tagline" data-reveal hidden></p>
+        <p id="detail-ai-hero-note" class="detail-ai-note" hidden>AI 生成背景與非官方標誌概念圖</p>
+        <div class="favorite-actions">
+          <button id="favorite-button" class="button favorite-button" type="button" aria-pressed="false" disabled hidden>♡ 收藏</button>
+          <p id="favorite-status" class="favorite-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <p id="detail-status" class="detail-status" role="status" aria-live="polite">載入中…</p>
+    <div id="detail-result" hidden>
+      <section class="news-section" id="news" aria-labelledby="detail-heading">
+        <div class="section-inner">
+          <header class="news-heading" data-reveal>
+            <div>
+              <p class="news-eyebrow">PET MOMENTS GUIDE</p>
+              <h2 id="detail-heading">餐廳資訊</h2>
+            </div>
+          </header>
+          <div class="news-layout">
+            <div class="news-list">
+              <article class="news-card" data-reveal>
+                <div>
+                  <span class="news-category">地址</span>
+                  <p id="detail-address-summary">暫無資訊</p>
+                </div>
+              </article>
+              <article class="news-card" data-reveal>
+                <div>
+                  <span id="detail-summary-category" class="news-category">寵物同行條件</span>
+                  <p id="detail-policy-summary">請向店家確認。</p>
+                </div>
+              </article>
+              <article id="detail-photo-source" class="news-card detail-photo-source" hidden>
+                <div>
+                  <span class="news-category">照片來源</span>
+                  <p id="detail-photo-source-note">店內及寵物照片可至外部網站查看。</p>
+                  <a id="detail-photo-source-link" class="button button-dark" target="_blank" rel="noopener noreferrer" hidden></a>
+                </div>
+              </article>
+            </div>
+            <aside id="detail-news-side" class="news-side-card detail-news-side" aria-label="餐廳示意圖">
+              <div class="news-side-caption" data-reveal>
+                <img id="detail-side-logo" class="detail-side-logo" alt="" hidden>
+                <span id="detail-side-label">PET MOMENTS</span>
+                <p id="detail-side-caption">和毛孩一起<br>享受舒適時光。</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <div id="detail-interior-banner" class="interior-banner detail-interior-banner" role="img" aria-label="餐廳示意圖" data-reveal></div>
+
+      <section class="details-section" id="services" aria-labelledby="detail-theme-heading">
+        <div class="details-inner">
+          <p id="detail-theme-eyebrow" class="eyebrow" data-reveal>餐廳特色</p>
+          <h2 id="detail-theme-heading" data-reveal>與毛孩共度的時光</h2>
+          <p id="detail-theme" class="details-copy" data-reveal>餐廳特色請參考資料來源。</p>
+          <p id="detail-google-photo-status" class="online-detail-notice" role="status" hidden></p>
+          <div id="detail-photos" class="service-gallery" hidden></div>
+          <section id="detail-ai-visuals" class="detail-ai-visuals" hidden>
+            <h3 class="eyebrow">此餐廳的 AI 示意圖</h3>
+            <p class="online-detail-notice">背景為 AI 生成的想像圖，並非真實店內照片。標誌風格圖片也是 AI 生成的非官方概念圖，並非官方標誌。</p>
+            <div id="detail-ai-gallery" class="service-gallery"></div>
+          </section>
+          <p id="detail-empty-gallery" class="online-detail-notice detail-empty-gallery" hidden>沒有其他照片。</p>
+
+          <div class="visit-info" id="access" data-reveal>
+            <div class="contact-info">
+              <p class="eyebrow">VISIT US</p>
+              <h3 id="detail-access-heading">交通與聯絡資訊</h3>
+              <dl>
+                <div><dt>地址</dt><dd id="detail-address"></dd></div>
+                <div id="detail-phone-row" hidden><dt>電話</dt><dd id="detail-phone"></dd></div>
+                <div id="detail-hours-row" hidden><dt>營業時間</dt><dd id="detail-hours"></dd></div>
+                <div id="detail-menu-row" hidden><dt>菜單</dt><dd id="detail-menu"></dd></div>
+                <div id="detail-policy-row" hidden><dt>寵物同行條件</dt><dd id="detail-policy"></dd></div>
+              </dl>
+              <div class="online-detail-links" id="detail-links"></div>
+              <div id="detail-attributions"></div>
+            </div>
+            <iframe
+              id="detail-map"
+              class="access-map"
+              title="餐廳地圖"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </section>
+      <section id="reviews" class="reviews-section" aria-label="評論與評分" hidden></section>
+    </div>
+  </main>
+
+  <footer class="site-footer" data-reveal>
+    <p>Pet Moments</p>
+    <small>和毛孩一起，享受美好的咖啡時光。</small>
+  </footer>
+  <script>
+    const items = document.querySelectorAll("[data-reveal]");
+    const show = (item) => item.classList.add("is-visible");
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      items.forEach(show);
+    } else {
+      document.documentElement.classList.add("motion-ready");
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach(({ isIntersecting, target }) => {
+          if (isIntersecting) {
+            show(target);
+            currentObserver.unobserve(target);
+          }
+        });
+      }, { threshold: 0.15 });
+      items.forEach((item) => observer.observe(item));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d7bd85">
+  <link rel="icon" type="image/png" href="img/dog%20logo3.png">
+  <meta name="description" content="介紹適合與毛孩一起造訪的寵物友善餐廳。">
+  <title>餐廳資訊｜Pet Moments</title>
+  <link rel="stylesheet" href="css/style.css?v=zh-hant-1">
+  <script src="js/script.js?v=zh-hant-3" defer></script>
+  <script type="module" src="js/static-restaurant.js?v=zh-hant-2"></script>
+  <script type="module" src="js/header-avatar.js?v=zh-hant-1"></script>
+</head>
+<body class="restaurant-site-page">
+  <main>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-shade"></div>
+      <header class="site-header" data-reveal>
+        <a class="brand-mark" href="index.html" aria-label="Pet Moments 首頁">
+          <img src="img/dog logo3.png" alt="Pet Moments">
+        </a>
+        <form class="search" role="search" action="#news" autocomplete="off">
+          <label class="visually-hidden" for="site-search">搜尋餐廳</label>
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="site-search" name="q" type="search" placeholder="搜尋餐廳" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false">
+          <button type="submit" aria-label="搜尋"></button>
+          <ul class="search-results" id="search-results" role="listbox" aria-label="餐廳搜尋結果" hidden></ul>
+          <button class="search-history-clear" type="button" hidden>清除搜尋紀錄</button>
+        </form>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="導覽選單">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+        <nav class="main-nav" id="primary-navigation" aria-label="主選單">
+          <a href="#news">最新消息</a>
+          <a href="#services">服務介紹</a>
+          <a href="#access">交通資訊</a>
+          <a href="#reviews">評論</a>
+          <a class="mobile-profile-link" href="profile.html">個人頁面</a>
+        </nav>
+        <a class="profile-link header-profile-link" href="profile.html" aria-label="個人頁面" title="個人頁面">
+          <svg id="header-avatar-fallback" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 21a8 8 0 0 1 16 0"></path>
+          </svg>
+          <img id="header-avatar" alt="" referrerpolicy="no-referrer" hidden>
+        </a>
+      </header>
+      <div class="hero-content">
+        <img id="restaurant-logo" class="hero-logo" alt="" data-reveal>
+        <h1 id="hero-title" class="visually-hidden"></h1>
+        <p id="restaurant-tagline" data-reveal></p>
+        <div id="restaurant-tags" class="theme-tags restaurant-detail-tags" aria-label="餐廳標籤"></div>
+        <div class="hero-actions" data-reveal>
+          <a id="restaurant-reservation" class="button button-dark reservation-button" target="_blank" rel="noopener noreferrer">預約</a>
+          <button id="favorite-button" class="button favorite-button" type="button" aria-pressed="false" disabled hidden>♡ 收藏</button>
+        </div>
+        <p id="favorite-status" class="favorite-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <p id="restaurant-status" class="detail-status" role="status" aria-live="polite" hidden></p>
+    <div id="restaurant-content" hidden>
+      <section class="news-section" id="news" aria-labelledby="news-title">
+        <div class="section-inner">
+          <header class="news-heading" data-reveal>
+            <div>
+              <p id="news-eyebrow" class="news-eyebrow"></p>
+              <h2 id="news-title">最新消息</h2>
+            </div>
+          </header>
+          <div class="news-layout">
+            <div id="news-list" class="news-list"></div>
+            <aside id="news-side-card" class="news-side-card">
+              <div class="news-side-caption" data-reveal>
+                <span id="side-label"></span>
+                <p id="side-caption"></p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <div id="interior-banner" class="interior-banner" role="img" data-reveal></div>
+
+      <section class="details-section" id="services" aria-labelledby="services-title">
+        <div class="details-inner">
+          <p id="details-eyebrow" class="eyebrow" data-reveal></p>
+          <h2 id="services-title" data-reveal></h2>
+          <p id="details-copy" class="details-copy" data-reveal></p>
+          <div id="service-gallery" class="service-gallery"></div>
+          <div class="visit-info" id="access" data-reveal>
+            <div class="contact-info">
+              <p id="visit-eyebrow" class="eyebrow"></p>
+              <h3>交通與聯絡資訊</h3>
+              <dl id="contact-details"></dl>
+              <a id="map-link" class="button button-dark" target="_blank" rel="noopener noreferrer">在地圖中開啟</a>
+            </div>
+            <iframe
+              id="access-map"
+              class="access-map"
+              title="餐廳地圖"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <section id="reviews" class="reviews-section" aria-label="評論與評分" hidden></section>
+    </div>
+  </main>
+
+  <footer class="site-footer" data-reveal>
+    <p id="footer-name">Pet Moments</p>
+    <small>和毛孩一起，享受美好時光。</small>
+  </footer>
+  <script>
+    const items = document.querySelectorAll("[data-reveal]");
+    const show = (item) => item.classList.add("is-visible");
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      items.forEach(show);
+    } else {
+      document.documentElement.classList.add("motion-ready");
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach(({ isIntersecting, target }) => {
+          if (isIntersecting) {
+            show(target);
+            currentObserver.unobserve(target);
+          }
+        });
+      }, { threshold: 0.15 });
+      items.forEach((item) => observer.observe(item));
+    }
+  </script>
+</body>
+</html>

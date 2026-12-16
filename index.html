@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d7bd85">
+  <link rel="icon" type="image/png" href="img/dog%20logo3.png">
+  <meta name="description" content="介紹台灣適合與毛孩一起造訪的寵物友善咖啡廳。">
+  <title>Pet Moments｜寵物友善餐廳</title>
+  <link rel="stylesheet" href="css/style.css?v=zh-hant-7">
+  <script src="js/script.js?v=zh-hant-3" defer></script>
+  <script type="module" src="js/community.js?v=zh-hant-4"></script>
+  <script type="module" src="js/restaurant-catalog.js?v=zh-hant-1"></script>
+</head>
+<body class="home-page">
+  <main>
+    <section class="home-hero" id="top" aria-labelledby="home-title">
+      <img class="home-hero-art" src="img/主頁圖1.png" alt="" aria-hidden="true">
+      <header class="home-header">
+        <div class="home-brand">
+          <img src="img/dog logo3.png" alt="Pet Moments">
+        </div>
+        <form class="search home-search" role="search" action="#restaurants" autocomplete="off">
+          <label class="visually-hidden" for="site-search">搜尋餐廳</label>
+          <button class="home-search-submit" type="submit" aria-label="搜尋"><span class="search-icon" aria-hidden="true"></span></button>
+          <input id="site-search" name="q" type="search" placeholder="搜尋餐廳" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false">
+          <ul class="search-results" id="search-results" role="listbox" aria-label="餐廳搜尋結果" hidden></ul>
+          <button class="search-history-clear" type="button" hidden>清除搜尋紀錄</button>
+        </form>
+        <nav class="home-nav" aria-label="帳號">
+          <a class="profile-link" href="profile.html" aria-label="個人登入頁" title="個人登入頁">
+            <svg id="home-avatar-fallback" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 21a8 8 0 0 1 16 0"></path>
+            </svg>
+            <img id="home-avatar" alt="" referrerpolicy="no-referrer" hidden>
+          </a>
+        </nav>
+      </header>
+
+      <div class="home-hero-copy">
+        <p class="home-eyebrow">WELCOME TO PET MOMENTS</p>
+        <h1 id="home-title">Pet Moments<br><span>歡迎光臨</span></h1>
+        <p class="home-intro">和毛孩一起，尋找喜歡的地方。</p>
+        <div class="home-hero-actions">
+          <a class="button button-dark home-cta" href="#restaurants">尋找餐廳</a>
+          <a class="button home-add-restaurant" href="#community">新增餐廳</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-restaurants" id="restaurants" aria-labelledby="restaurants-title">
+      <div class="home-section-heading">
+        <div>
+          <p class="home-eyebrow">FIND YOUR NEXT FAVORITE</p>
+          <h2 id="restaurants-title">餐廳</h2>
+        </div>
+        <div class="restaurant-controls">
+          <button id="restaurant-filter-toggle" type="button" aria-label="展開餐廳篩選" title="展開餐廳篩選" aria-expanded="false" aria-controls="restaurant-filter-panel">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"></path>
+            </svg>
+          </button>
+          <details class="restaurant-sort" id="restaurant-sort-menu">
+            <summary id="restaurant-sort-toggle" aria-label="排序（推薦順序）" title="排序（推薦順序）">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M4 6h12M4 12h8M4 18h4M18 10v10m-3-3 3 3 3-3"></path>
+              </svg>
+            </summary>
+            <div class="restaurant-sort-panel">
+              <label for="restaurant-sort">評分排序</label>
+              <select id="restaurant-sort">
+                <option value="default">推薦順序</option>
+                <option value="high">評分由高到低</option>
+                <option value="low">評分由低到高</option>
+              </select>
+              <span>沒有評分的餐廳會排在最後。</span>
+            </div>
+          </details>
+          <button id="restaurant-layout-toggle" type="button" aria-label="切換餐廳排版" title="切換為雙欄排版" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <p class="restaurant-sample-note" id="restaurant-sample-note" hidden>示範評分僅在本機顯示，並會納入排序。</p>
+
+      <fieldset class="restaurant-filter-panel" id="restaurant-filter-panel" hidden>
+        <legend>依標籤篩選餐廳</legend>
+        <p class="restaurant-filter-label">選擇餐廳標籤</p>
+        <div class="restaurant-filter-options" id="restaurant-tag-options" role="group" aria-label="餐廳標籤"></div>
+        <div class="restaurant-filter-selected" id="restaurant-selected-tags" aria-label="已選取的標籤"></div>
+        <button id="restaurant-filter-reset" type="button">清除篩選</button>
+        <p id="restaurant-filter-status" role="status" aria-live="polite" hidden></p>
+      </fieldset>
+
+      <div class="restaurant-list" id="restaurant-list">
+        <a class="restaurant-link" href="restaurant.html?id=restaurant1">
+          <article class="restaurant-card">
+            <img src="img/c(1).jpg" alt="莫平方 m² café 店內" loading="lazy">
+            <div class="restaurant-card-copy">
+              <span class="restaurant-type">PET FRIENDLY CAFE</span>
+              <h3>莫平方 m² café</h3>
+              <div class="theme-tags" aria-label="餐廳標籤"><span class="theme-tag">狗</span><span class="theme-tag">咖啡</span><span class="theme-tag">甜點</span></div>
+            </div>
+            <span class="restaurant-arrow" aria-hidden="true">↗</span>
+          </article>
+        </a>
+        <a class="restaurant-link" href="restaurant.html?id=restaurant2">
+          <article class="restaurant-card">
+            <img src="img/b(2)1.jpg" alt="好運站店內" loading="lazy">
+            <div class="restaurant-card-copy">
+              <span class="restaurant-type">PET FRIENDLY CAFE</span>
+              <h3>好運站</h3>
+              <div class="theme-tags" aria-label="餐廳標籤"><span class="theme-tag">狗</span><span class="theme-tag">寵物用品</span></div>
+            </div>
+            <span class="restaurant-arrow" aria-hidden="true">↗</span>
+          </article>
+        </a>
+        <a class="restaurant-link" href="restaurant.html?id=restaurant3">
+          <article class="restaurant-card">
+            <img src="img/c(3).jpg" alt="MAO MAO LEE 店內" loading="lazy">
+            <div class="restaurant-card-copy">
+              <span class="restaurant-type">PET FRIENDLY CAFE</span>
+              <h3>MAO MAO LEE</h3>
+              <div class="theme-tags" aria-label="餐廳標籤"><span class="theme-tag">狗</span><span class="theme-tag">牛排</span><span class="theme-tag">義大利麵</span><span class="theme-tag">甜點</span></div>
+            </div>
+            <span class="restaurant-arrow" aria-hidden="true">↗</span>
+          </article>
+        </a>
+        <a class="restaurant-link" href="restaurant.html?id=restaurant4">
+          <article class="restaurant-card">
+            <img src="img/c(4).jpg" alt="貳氖福商行店面" loading="lazy">
+            <div class="restaurant-card-copy">
+              <span class="restaurant-type">PET FRIENDLY</span>
+              <h3>貳氖福商行</h3>
+              <div class="theme-tags" aria-label="餐廳標籤"><span class="theme-tag">狗</span><span class="theme-tag">早午餐</span><span class="theme-tag">輕食</span><span class="theme-tag">甜點</span><span class="theme-tag">咖啡</span></div>
+            </div>
+            <span class="restaurant-arrow" aria-hidden="true">↗</span>
+          </article>
+        </a>
+        <a class="restaurant-link" href="restaurant.html?id=restaurant5">
+          <article class="restaurant-card">
+            <img src="img/c(5).jpg" alt="Takeout Burger&amp;Cafe 店面" loading="lazy">
+            <div class="restaurant-card-copy">
+              <span class="restaurant-type">PET FRIENDLY</span>
+              <h3>Takeout Burger&amp;Cafe</h3>
+              <div class="theme-tags" aria-label="餐廳標籤"><span class="theme-tag">貓</span><span class="theme-tag">漢堡</span><span class="theme-tag">美式料理</span></div>
+            </div>
+            <span class="restaurant-arrow" aria-hidden="true">↗</span>
+          </article>
+        </a>
+        <a class="restaurant-link" href="restaurant.html?id=restaurant6">
+          <article class="restaurant-card">
+            <img src="img/c(6).jpg" alt="貓嶼 Cat Island 店面" loading="lazy">
+            <div class="restaurant-card-copy">
+              <span class="restaurant-type">PET FRIENDLY</span>
+              <h3>貓嶼 Cat Island</h3>
+              <div class="theme-tags" aria-label="餐廳標籤"><span class="theme-tag">貓</span><span class="theme-tag">狗</span><span class="theme-tag">咖啡</span><span class="theme-tag">義大利麵</span><span class="theme-tag">甜點</span></div>
+            </div>
+            <span class="restaurant-arrow" aria-hidden="true">↗</span>
+          </article>
+        </a>
+        <a class="restaurant-link" href="restaurant.html?id=restaurant7">
+          <article class="restaurant-card">
+            <img src="img/c(7).jpg" alt="狗窩 GoWoof 店面" loading="lazy">
+            <div class="restaurant-card-copy">
+              <span class="restaurant-type">PET FRIENDLY</span>
+              <h3>狗窩 GoWoof</h3>
+              <div class="theme-tags" aria-label="餐廳標籤"><span class="theme-tag">狗</span><span class="theme-tag">早午餐</span><span class="theme-tag">輕食</span><span class="theme-tag">咖啡</span><span class="theme-tag">寵物美容</span><span class="theme-tag">貓咪美容</span></div>
+            </div>
+            <span class="restaurant-arrow" aria-hidden="true">↗</span>
+          </article>
+        </a>
+        <a class="restaurant-link" href="restaurant.html?id=restaurant8">
+          <article class="restaurant-card">
+            <img src="img/c(8).jpg" alt="此木CIMU 店面" loading="lazy">
+            <div class="restaurant-card-copy">
+              <span class="restaurant-type">PET FRIENDLY</span>
+              <h3>此木CIMU</h3>
+              <div class="theme-tags" aria-label="餐廳標籤"><span class="theme-tag">狗</span><span class="theme-tag">義式料理</span><span class="theme-tag">義大利麵</span><span class="theme-tag">燉飯</span><span class="theme-tag">甜點</span><span class="theme-tag">輕食</span></div>
+            </div>
+            <span class="restaurant-arrow" aria-hidden="true">↗</span>
+          </article>
+        </a>
+        <a class="restaurant-link" href="restaurant.html?id=restaurant9">
+          <article class="restaurant-card">
+            <img src="img/c(9).jpg" alt="Spaccie Coffee 店面" loading="lazy">
+            <div class="restaurant-card-copy">
+              <span class="restaurant-type">PET FRIENDLY</span>
+              <h3>Spaccie Coffee</h3>
+              <div class="theme-tags" aria-label="餐廳標籤"><span class="theme-tag">咖啡</span><span class="theme-tag">甜點</span><span class="theme-tag">輕食</span></div>
+            </div>
+            <span class="restaurant-arrow" aria-hidden="true">↗</span>
+          </article>
+        </a>
+        <a class="restaurant-link" href="restaurant.html?id=restaurant10">
+          <article class="restaurant-card">
+            <img src="img/c(10).jpg" alt="御子柴｜Mikoshiba 店面" loading="lazy">
+            <div class="restaurant-card-copy">
+              <span class="restaurant-type">PET FRIENDLY</span>
+              <h3>御子柴｜Mikoshiba</h3>
+              <div class="theme-tags" aria-label="餐廳標籤"><span class="theme-tag">狗</span><span class="theme-tag">咖啡</span><span class="theme-tag">甜點</span></div>
+            </div>
+            <span class="restaurant-arrow" aria-hidden="true">↗</span>
+          </article>
+        </a>
+      </div>
+      <p id="restaurant-catalog-status" class="home-list-note" role="status" aria-live="polite" hidden></p>
+      <fieldset class="theme-filters" id="theme-filters" disabled hidden>
+        <legend>依標籤篩選主題餐廳</legend>
+        <label>店名・關鍵字 <input id="theme-search" type="search" placeholder="店名、地址或關鍵字"></label>
+        <div class="theme-filter-group"><span>縣市</span><div id="theme-city" class="theme-filter-options" role="group" aria-label="縣市"></div></div>
+        <div class="theme-filter-group"><span>區域</span><div id="theme-district" class="theme-filter-options" role="group" aria-label="區域"></div></div>
+        <div class="theme-filter-group"><span>動物主題</span><div id="theme-animal" class="theme-filter-options" role="group" aria-label="動物主題"></div></div>
+        <div class="theme-filter-group"><span>餐飲類型</span><div id="theme-food" class="theme-filter-options" role="group" aria-label="餐飲類型"></div></div>
+        <button type="button" id="theme-reset">清除條件</button>
+      </fieldset>
+      <p class="theme-filter-status" id="theme-filter-status" role="status" aria-live="polite" hidden>登入後可搜尋有照片的主題餐廳。</p>
+      <div class="restaurant-list" id="community-list"></div>
+      <p class="home-list-note"><span aria-hidden="true">✦</span> 寵物主題餐廳不一定開放寵物同行，請事先向店家確認。</p>
+      <section class="online-search" id="community" aria-labelledby="community-title">
+        <h2 id="community-title">大家的推薦</h2>
+        <p>餐廳資訊投稿後立即公開，寵物同行條件請向店家確認。</p>
+        <p id="community-auth-status" role="status">正在準備連線至 Firebase。</p>
+        <button class="button button-dark" id="sign-in" type="button" disabled>使用 Google 登入</button>
+        <form class="community-form" id="community-form" hidden>
+          <label>店名 <input name="name" maxlength="100" required></label>
+          <label>地址 <input name="address" maxlength="200" required></label>
+          <label>特色 <textarea name="petPolicy" maxlength="500" required></textarea></label>
+          <label>營業時間（選填） <textarea name="openingHours" maxlength="300"></textarea></label>
+          <label>電話（選填） <input name="phone" type="tel" maxlength="50"></label>
+          <label>菜單（選填） <textarea name="menu" maxlength="1000" placeholder="填寫菜單內容或 HTTPS 網址"></textarea></label>
+          <button class="button button-dark" type="submit">新增餐廳</button>
+        </form>
+        <p id="community-status" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="home-footer">
+    <a class="home-footer-brand" href="#top">Pet Moments</a>
+    <p>和毛孩一起，享受更美好的咖啡時光。</p>
+    <small>© Pet Moments</small>
+  </footer>
+</body>
+</html>
